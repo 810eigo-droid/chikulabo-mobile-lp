@@ -1,0 +1,1592 @@
+@charset "UTF-8";
+/* =====================================================
+   CHIKU LABO ｜ 03-sections.css （モバイルファースト・8セクション版）
+   ─────────────────────────────────────────────
+   ▼ 目次
+   ─ Section 01：ファーストビュー（hero）
+   ─ Section 02：ターゲット明確化（target）
+   ─ Section 03：万が一のリスク・０は０（risks）
+   ─ Section 04：BCP設計（bcp）
+   ─ Section 05：コンサルティング・プラン（menu）
+   ─ Section 06：他社との違い（diff）
+   ─ Section 07：プロフィール（profile）
+   ─ Section 08：お問合せ（contact-sec）
+   ===================================================== */
+
+
+/* =====================================================
+   ★ Section 01 / HERO ／ ファーストビュー
+   ===================================================== */
+.hero {
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 60%, var(--navy-light) 100%);
+  color: var(--cream);
+  padding-top: 100px;
+  padding-bottom: 60px;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .hero { padding-top: 130px; padding-bottom: 90px; }
+}
+@media (min-width: 1024px) {
+  .hero { padding-top: 170px; padding-bottom: 120px; }
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(188, 147, 84, 0.18) 0%, transparent 50%),
+    radial-gradient(circle at 85% 75%, rgba(226, 107, 38, 0.14) 0%, transparent 55%),
+    radial-gradient(circle at 60% 10%, rgba(93, 78, 139, 0.12) 0%, transparent 45%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(188, 147, 84, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(188, 147, 84, 0.035) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+}
+.hero .container { position: relative; z-index: 2; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10px;
+  letter-spacing: 0.35em;
+  color: var(--gold-light);
+  margin-bottom: 22px;
+  font-weight: 600;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--gold-light);
+}
+@media (min-width: 640px) {
+  .hero-eyebrow { font-size: 11px; letter-spacing: 0.4em; margin-bottom: 28px; }
+  .hero-eyebrow::before { width: 30px; }
+}
+
+.hero-logo { margin-bottom: 32px; }
+.hero-logo .brand-mark {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--cream);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.hero-logo .brand-mark .o { color: var(--orange); }
+.hero-logo .brand-tag {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  color: var(--gold-light);
+  font-style: italic;
+}
+@media (min-width: 640px) {
+  .hero-logo { margin-bottom: 44px; }
+  .hero-logo .brand-mark { font-size: 44px; letter-spacing: 0.14em; }
+  .hero-logo .brand-tag { font-size: 13px; letter-spacing: 0.32em; }
+}
+@media (min-width: 1024px) {
+  .hero-logo .brand-mark { font-size: 58px; letter-spacing: 0.16em; }
+  .hero-logo .brand-tag { font-size: 14px; }
+}
+
+/* メインキャッチコピー */
+.hero-headline {
+  font-family: 'Shippori Mincho B1', serif;
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.5;
+  color: var(--cream);
+  margin-bottom: 22px;
+  letter-spacing: 0.02em;
+}
+.hero-headline .highlight {
+  background: linear-gradient(180deg, transparent 60%, rgba(226, 107, 38, 0.85) 60%);
+  color: var(--cream);
+  padding: 0 6px;
+}
+.hero-headline .gold { color: var(--gold-light); }
+@media (min-width: 640px) {
+  .hero-headline { font-size: 38px; margin-bottom: 28px; }
+}
+@media (min-width: 1024px) {
+  .hero-headline { font-size: 58px; line-height: 1.45; margin-bottom: 32px; }
+}
+
+/* サブコピー */
+.hero-subline {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 16px;
+  color: var(--gold-light);
+  margin-bottom: 18px;
+  letter-spacing: 0.06em;
+  line-height: 1.8;
+}
+.hero-subline .em { color: var(--orange-soft); font-weight: 700; }
+.hero-subline strong { color: var(--cream); }
+@media (min-width: 640px) {
+  .hero-subline { font-size: 19px; line-height: 1.85; margin-bottom: 22px; }
+}
+@media (min-width: 1024px) {
+  .hero-subline { font-size: 22px; }
+}
+
+/* 訴求問い */
+.hero-question {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 15px;
+  color: var(--cream);
+  margin-bottom: 28px;
+  line-height: 1.9;
+  border-left: 3px solid var(--orange);
+  padding: 12px 18px;
+  background: rgba(247, 244, 237, 0.04);
+}
+@media (min-width: 640px) {
+  .hero-question { font-size: 17px; padding: 16px 22px; margin-bottom: 36px; }
+}
+
+/* 特徴 */
+.hero-features {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+@media (min-width: 640px) {
+  .hero-features { grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 44px; }
+}
+.hero-feature {
+  background: rgba(247, 244, 237, 0.06);
+  border: 1px solid rgba(188, 147, 84, 0.2);
+  padding: 16px 18px;
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--cream);
+  border-left: 3px solid var(--gold);
+}
+.hero-feature strong {
+  display: block;
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 14.5px;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+  font-weight: 700;
+}
+@media (min-width: 640px) {
+  .hero-feature { padding: 18px 22px; font-size: 13.5px; }
+}
+
+/* CTAボタン */
+.hero-ctas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+@media (min-width: 640px) {
+  .hero-ctas { flex-direction: row; gap: 16px; margin-bottom: 56px; }
+}
+
+/* メインビジュアル */
+.hero-visual {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+.hero-visual .sub-stack {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+@media (min-width: 640px) {
+  .hero-visual {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+  }
+  .hero-visual .sub-stack {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+}
+
+
+/* =====================================================
+   ★ Section 02 / TARGET ／ ターゲット明確化
+   ===================================================== */
+.target {
+  background: var(--cream);
+  position: relative;
+}
+
+.target-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.target-header .section-label { justify-content: center; }
+.target-header .section-label::after {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+@media (min-width: 640px) {
+  .target-header .section-label::after { width: 36px; }
+}
+
+.target-question {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--navy-deep);
+  margin-top: 20px;
+  padding: 14px 20px;
+  border: 1px solid var(--gold);
+  display: inline-block;
+}
+.target-question::before {
+  content: '?';
+  color: var(--orange);
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 700;
+  margin-right: 6px;
+  font-size: 1.2em;
+}
+@media (min-width: 640px) {
+  .target-question { font-size: 18px; padding: 16px 26px; }
+}
+
+.target-lead {
+  font-size: 14px;
+  color: var(--gray-text);
+  line-height: 2;
+  margin: 28px auto 36px;
+  max-width: 600px;
+  text-align: center;
+}
+
+/* 4つのターゲットカード（モバイル：縦並び、tablet以上：2列、desktop：4列） */
+.target-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 40px;
+}
+@media (min-width: 640px) {
+  .target-cards { grid-template-columns: 1fr 1fr; gap: 22px; }
+}
+@media (min-width: 1024px) {
+  .target-cards { grid-template-columns: repeat(4, 1fr); gap: 22px; }
+}
+
+.target-card {
+  background: white;
+  padding: 24px 22px;
+  border-top: 4px solid var(--navy-deep);
+  position: relative;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.target-card:nth-child(1) { border-top-color: var(--navy-deep); }
+.target-card:nth-child(2) { border-top-color: var(--gold); }
+.target-card:nth-child(3) { border-top-color: var(--orange); }
+.target-card:nth-child(4) { border-top-color: var(--blue-accent); }
+@media (min-width: 1024px) {
+  .target-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 36px -18px rgba(14, 32, 70, 0.2);
+  }
+}
+.target-card .num {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--cream-warm);
+  line-height: 1;
+  position: absolute;
+  top: 18px; right: 22px;
+}
+.target-card .icon {
+  width: 100%;
+  margin-bottom: 18px;
+}
+.target-card h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+.target-card .arrow-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--orange);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  margin: 12px 0 10px;
+}
+.target-card .arrow-line::before {
+  content: '→';
+  font-size: 14px;
+}
+.target-card p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--gray-text);
+}
+
+
+/* =====================================================
+   ★ Section 03 / RISKS ／ 万が一のリスク・０は０
+   ===================================================== */
+.risks {
+  background: var(--paper);
+  position: relative;
+}
+.risks-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.risks-header .section-label { justify-content: center; }
+.risks-header .section-label::after {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+@media (min-width: 640px) {
+  .risks-header .section-label::after { width: 36px; }
+  .risks-header { margin-bottom: 60px; }
+}
+
+/* 3つのリスク（モバイル：縦並び） */
+.risk-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 50px;
+}
+@media (min-width: 640px) {
+  .risk-grid { grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 70px; }
+}
+@media (min-width: 1024px) {
+  .risk-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.risk-card {
+  background: white;
+  border: 1px solid var(--line);
+  overflow: hidden;
+  transition: border-color .25s;
+}
+.risk-card:hover { border-color: var(--orange); }
+.risk-card .risk-img-wrap { width: 100%; }
+.risk-card .risk-content { padding: 22px 22px 26px; }
+.risk-card .risk-num {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  color: var(--orange);
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+.risk-card h4 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 12px;
+  line-height: 1.55;
+}
+.risk-card p {
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--gray-text);
+}
+
+/* 影響セクション */
+.impact-row {
+  background: white;
+  padding: 32px 24px;
+  margin-bottom: 50px;
+  border-left: 4px solid var(--orange);
+}
+.impact-row h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 19px;
+  color: var(--navy-deep);
+  font-weight: 700;
+  margin-bottom: 22px;
+}
+@media (min-width: 640px) {
+  .impact-row { padding: 40px 36px; }
+  .impact-row h3 { font-size: 22px; margin-bottom: 28px; }
+}
+.impact-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+@media (min-width: 640px) {
+  .impact-list { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+.impact-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.impact-item .impact-icon {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  background: var(--orange);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 700;
+  font-size: 18px;
+}
+.impact-item h4 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 15px;
+  color: var(--navy-deep);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.impact-item p {
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: var(--gray-text);
+}
+
+/* ０は０ ブロック */
+.zero-block {
+  background: var(--navy-deep);
+  color: var(--cream);
+  padding: 50px 0 60px;
+  margin: 0 calc(-1 * var(--gutter)) 0;
+  position: relative;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .zero-block { padding: 70px 0 80px; }
+}
+@media (min-width: 1024px) {
+  .zero-block { padding: 90px 0 100px; }
+}
+.zero-block::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 50% 50%, rgba(226, 107, 38, 0.1) 0%, transparent 60%);
+}
+.zero-inner {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+.zero-eyebrow {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+}
+.zero-headline {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.55;
+  margin-bottom: 36px;
+}
+.zero-headline .orange { color: var(--orange); }
+@media (min-width: 640px) {
+  .zero-headline { font-size: 30px; margin-bottom: 44px; }
+}
+@media (min-width: 1024px) {
+  .zero-headline { font-size: 42px; }
+}
+
+.zero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 36px 0;
+}
+.zero-big {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 130px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  text-shadow: 0 0 40px rgba(226, 107, 38, 0.35);
+}
+.zero-eq {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 56px;
+  color: var(--gold-light);
+  font-weight: 400;
+}
+@media (min-width: 640px) {
+  .zero-visual { gap: 36px; margin: 50px 0; }
+  .zero-big { font-size: 180px; }
+  .zero-eq { font-size: 80px; }
+}
+@media (min-width: 1024px) {
+  .zero-big { font-size: 230px; }
+  .zero-eq { font-size: 100px; }
+}
+
+.zero-labels {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  max-width: 760px;
+  margin: 36px auto 28px;
+}
+@media (min-width: 640px) {
+  .zero-labels { grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 50px; }
+}
+.zero-labels .lbl {
+  padding: 16px;
+  border: 1px solid rgba(247, 244, 237, 0.18);
+  text-align: center;
+}
+.zero-labels .lbl .k {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+}
+.zero-labels .lbl .v {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--cream);
+}
+.zero-labels .lbl.risk .v { color: var(--orange); }
+@media (min-width: 640px) {
+  .zero-labels .lbl .v { font-size: 20px; }
+}
+
+.zero-message {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 14.5px;
+  line-height: 2;
+  max-width: 720px;
+  margin: 24px auto 0;
+  color: var(--cream);
+}
+.zero-message .em { color: var(--gold-light); font-weight: 700; }
+@media (min-width: 640px) {
+  .zero-message { font-size: 16px; }
+}
+
+
+/* =====================================================
+   ★ Section 04 / BCP ／ 解決策・BCP設計
+   ===================================================== */
+.bcp {
+  background: var(--cream-warm);
+}
+
+.bcp-headline-box {
+  background: white;
+  border: 2px solid var(--orange);
+  padding: 22px;
+  margin: 28px 0 40px;
+  text-align: center;
+}
+.bcp-headline-box .badge {
+  display: inline-block;
+  background: var(--orange);
+  color: white;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  padding: 4px 12px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+.bcp-headline-box h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 18px;
+  color: var(--navy-deep);
+  font-weight: 700;
+  line-height: 1.65;
+}
+.bcp-headline-box h3 .em { color: var(--orange); }
+@media (min-width: 640px) {
+  .bcp-headline-box { padding: 32px 36px; margin: 36px 0 50px; }
+  .bcp-headline-box h3 { font-size: 23px; }
+}
+@media (min-width: 1024px) {
+  .bcp-headline-box h3 { font-size: 28px; }
+}
+
+/* 避難所写真 */
+.bcp-visual { margin: 0 0 40px; }
+
+.bcp-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  margin-bottom: 36px;
+}
+@media (min-width: 1024px) {
+  .bcp-body { grid-template-columns: 1fr 1fr; gap: 40px; }
+}
+
+.bcp-text {
+  font-size: 14px;
+  line-height: 2;
+  color: var(--gray-text);
+}
+.bcp-text p { margin-bottom: 16px; }
+@media (min-width: 640px) {
+  .bcp-text { font-size: 14.5px; }
+}
+
+.bcp-callout {
+  background: white;
+  padding: 24px 22px;
+  border-left: 4px solid var(--navy-deep);
+}
+.bcp-callout .label {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--gold-deep);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.bcp-callout h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 18px;
+  color: var(--navy-deep);
+  margin-bottom: 14px;
+  font-weight: 700;
+}
+.bcp-callout h3 .latin {
+  display: block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  color: var(--orange);
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.bcp-callout p { font-size: 13px; line-height: 1.95; color: var(--gray-text); }
+@media (min-width: 640px) {
+  .bcp-callout { padding: 32px 28px; }
+  .bcp-callout h3 { font-size: 22px; }
+  .bcp-callout p { font-size: 14px; }
+}
+
+.bcp-punch {
+  background: var(--navy-deep);
+  color: var(--cream);
+  padding: 32px 24px;
+  position: relative;
+  margin-top: 28px;
+}
+.bcp-punch p {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 15px;
+  line-height: 1.95;
+  position: relative;
+  z-index: 1;
+  margin-bottom: 14px;
+}
+.bcp-punch p:last-child { margin-bottom: 0; }
+.bcp-punch p .em { color: var(--orange-soft); font-weight: 700; }
+.bcp-punch p strong { color: var(--gold-light); }
+@media (min-width: 640px) {
+  .bcp-punch { padding: 44px 40px; }
+  .bcp-punch p { font-size: 17px; }
+}
+@media (min-width: 1024px) {
+  .bcp-punch p { font-size: 19px; }
+}
+
+
+/* =====================================================
+   ★ Section 05 / MENU ／ コンサルティング・プラン
+   ===================================================== */
+.menu {
+  background: var(--navy-deep);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.menu::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(188, 147, 84, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 90% 80%, rgba(226, 107, 38, 0.08) 0%, transparent 50%);
+}
+.menu .container { position: relative; z-index: 2; }
+.menu .section-title { color: var(--cream); }
+.menu .section-label { color: var(--gold-light); }
+.menu .section-label::before { background: var(--gold-light); }
+.menu .section-lead { color: rgba(247, 244, 237, 0.78); }
+
+.menu-intro { margin-bottom: 40px; }
+@media (min-width: 640px) {
+  .menu-intro { margin-bottom: 56px; }
+}
+
+/* 診断コース */
+.diag-block {
+  margin-bottom: 50px;
+}
+.diag-block-head {
+  margin-bottom: 24px;
+}
+.diag-block-head .small-label {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--orange-soft);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.diag-block-head h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 22px;
+  color: var(--cream);
+  font-weight: 700;
+  line-height: 1.5;
+}
+@media (min-width: 640px) {
+  .diag-block-head h3 { font-size: 26px; }
+}
+
+.diag-courses {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .diag-courses { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+
+.diag-course {
+  background: rgba(247, 244, 237, 0.04);
+  border: 1px solid rgba(188, 147, 84, 0.3);
+  padding: 26px 22px;
+  position: relative;
+}
+.diag-course.featured { border-color: var(--orange); }
+.diag-course .course-tier {
+  display: inline-block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--orange-soft);
+  font-weight: 600;
+  margin-bottom: 14px;
+  padding: 3px 8px;
+  border: 1px solid rgba(244, 165, 116, 0.4);
+}
+.diag-course .price {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -0.02em;
+}
+.diag-course .price .unit {
+  font-size: 16px;
+  color: var(--cream);
+  letter-spacing: 0.05em;
+  margin-left: 4px;
+}
+.diag-course .price-sub {
+  font-size: 11px;
+  color: rgba(247, 244, 237, 0.55);
+  margin-bottom: 14px;
+}
+.diag-course h4 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--cream);
+  margin: 14px 0 10px;
+}
+.diag-course p {
+  font-size: 12.5px;
+  line-height: 1.85;
+  color: rgba(247, 244, 237, 0.75);
+}
+.diag-course .scope {
+  font-size: 11px;
+  color: var(--gold-light);
+  margin-top: 12px;
+  letter-spacing: 0.05em;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(188, 147, 84, 0.25);
+}
+
+.diag-note {
+  background: rgba(226, 107, 38, 0.1);
+  border-left: 3px solid var(--orange);
+  padding: 18px 20px;
+  font-size: 12.5px;
+  line-height: 1.95;
+  color: rgba(247, 244, 237, 0.92);
+  margin-top: 24px;
+}
+.diag-note strong { color: var(--gold-light); }
+@media (min-width: 640px) {
+  .diag-note { padding: 22px 26px; font-size: 13.5px; }
+}
+
+/* プラン部分 */
+.plans-header {
+  text-align: center;
+  margin: 50px 0 32px;
+}
+@media (min-width: 640px) {
+  .plans-header { margin: 70px 0 40px; }
+}
+.plans-header .small-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 20px;
+  color: var(--cream);
+  font-weight: 700;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+.plans-header p {
+  font-size: 13px;
+  color: rgba(247, 244, 237, 0.78);
+  line-height: 1.9;
+  max-width: 680px;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .plans-header .small-title { font-size: 26px; margin-bottom: 18px; }
+  .plans-header p { font-size: 14px; }
+}
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+@media (min-width: 640px) {
+  .plans { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+}
+.plan {
+  background: var(--cream);
+  color: var(--navy-deep);
+  padding: 28px 22px;
+  position: relative;
+}
+.plan.featured {
+  background: var(--orange);
+  color: var(--cream);
+}
+@media (min-width: 640px) {
+  .plan.featured { transform: translateY(-10px); }
+}
+.plan .plan-tag {
+  display: inline-block;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  background: var(--navy-deep);
+  color: var(--gold-light);
+  padding: 4px 10px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+.plan.featured .plan-tag {
+  background: var(--navy-deep);
+  color: var(--gold-light);
+}
+.plan .duration {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 52px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+  letter-spacing: -0.04em;
+}
+.plan .duration .unit { font-size: 18px; margin-left: 4px; }
+.plan .plan-name {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 12px 0 4px;
+}
+.plan .plan-price {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 18px;
+}
+.plan .plan-price .yen {
+  font-size: 12px;
+  margin-right: 2px;
+}
+.plan ul {
+  list-style: none;
+  padding-top: 16px;
+  border-top: 1px solid rgba(0,0,0,0.12);
+}
+.plan.featured ul { border-color: rgba(255,255,255,0.3); }
+.plan li {
+  padding: 8px 0;
+  font-size: 12.5px;
+  line-height: 1.65;
+  display: flex;
+  gap: 8px;
+}
+.plan li::before {
+  content: '◆';
+  color: currentColor;
+  font-size: 9px;
+  flex-shrink: 0;
+  margin-top: 6px;
+  opacity: 0.6;
+}
+.plan.featured li::before { color: var(--cream); opacity: 1; }
+
+/* 値引きマトリクス（モバイル：カード型 / タブレット以上：テーブル型） */
+.discount-section {
+  background: rgba(247, 244, 237, 0.04);
+  border: 1px solid rgba(188, 147, 84, 0.25);
+  padding: 26px 22px;
+  margin: 40px 0 30px;
+}
+@media (min-width: 640px) {
+  .discount-section { padding: 36px 32px; }
+}
+.discount-section h4 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 18px;
+  color: var(--cream);
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.discount-section .ds-sub {
+  font-size: 12.5px;
+  color: rgba(247, 244, 237, 0.7);
+  margin-bottom: 24px;
+  line-height: 1.85;
+}
+@media (min-width: 640px) {
+  .discount-section h4 { font-size: 22px; }
+}
+
+/* モバイル：カード型 */
+.discount-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 720px) { .discount-cards { display: none; } }
+
+.discount-card {
+  background: rgba(247, 244, 237, 0.06);
+  border: 1px solid rgba(188, 147, 84, 0.2);
+  padding: 18px 18px;
+}
+.discount-card .plan-head {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(188, 147, 84, 0.25);
+}
+.discount-card .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 12.5px;
+  color: var(--cream);
+  border-bottom: 1px dashed rgba(247, 244, 237, 0.1);
+}
+.discount-card .row:last-child { border-bottom: none; }
+.discount-card .row .label { color: rgba(247, 244, 237, 0.75); }
+.discount-card .row .val {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 700;
+  color: var(--orange-soft);
+}
+.discount-card .row .val.zero { color: var(--gold-light); font-size: 14px; }
+
+/* タブレット以上：テーブル型 */
+.discount-table-wrap {
+  display: none;
+  overflow-x: auto;
+}
+@media (min-width: 720px) {
+  .discount-table-wrap { display: block; }
+}
+.discount-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 13px;
+  color: var(--cream);
+}
+.discount-table th, .discount-table td {
+  padding: 14px 12px;
+  text-align: center;
+  border: 1px solid rgba(188, 147, 84, 0.18);
+  vertical-align: middle;
+}
+.discount-table th {
+  background: rgba(188, 147, 84, 0.15);
+  font-family: 'Shippori Mincho B1', serif;
+  font-weight: 700;
+  color: var(--gold-light);
+  letter-spacing: 0.05em;
+}
+.discount-table th.left-head {
+  background: rgba(14, 32, 70, 0.5);
+  text-align: left;
+  padding-left: 18px;
+}
+.discount-table tbody th {
+  background: rgba(247, 244, 237, 0.05);
+  font-size: 12.5px;
+  text-align: left;
+  padding-left: 16px;
+  color: var(--gold-light);
+}
+.discount-table td {
+  font-family: 'Bodoni Moda', serif;
+  font-weight: 600;
+  color: var(--orange-soft);
+}
+.discount-table td.zero {
+  color: var(--gold-light);
+  font-size: 15px;
+  background: rgba(226, 107, 38, 0.08);
+}
+.discount-table td small {
+  display: block;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 10.5px;
+  color: rgba(247, 244, 237, 0.55);
+  font-weight: 400;
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+
+.plans-footer {
+  margin-top: 24px;
+  font-size: 12px;
+  color: rgba(247, 244, 237, 0.65);
+  line-height: 1.85;
+  background: rgba(247, 244, 237, 0.03);
+  padding: 18px 20px;
+  border-left: 2px solid var(--gold);
+}
+@media (min-width: 640px) {
+  .plans-footer { font-size: 13px; padding: 22px 26px; }
+}
+
+
+/* =====================================================
+   ★ Section 06 / DIFF ／ 他社との違い
+   ===================================================== */
+.diff {
+  background: var(--cream);
+  position: relative;
+}
+.diff-header { margin-bottom: 36px; }
+
+.diff-intro-strip {
+  background: var(--navy-deep);
+  color: var(--cream);
+  padding: 22px 22px;
+  margin-bottom: 36px;
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 14px;
+  line-height: 1.95;
+  border-left: 3px solid var(--orange);
+}
+.diff-intro-strip .em { color: var(--gold-light); font-weight: 700; }
+@media (min-width: 640px) {
+  .diff-intro-strip { padding: 28px 36px; font-size: 16px; margin-bottom: 50px; }
+}
+
+/* 3つの違い */
+.diff-points {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  margin-bottom: 50px;
+}
+@media (min-width: 640px) {
+  .diff-points { gap: 36px; }
+}
+.diff-point {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 24px 22px;
+  background: white;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .diff-point {
+    grid-template-columns: 80px 1fr;
+    gap: 24px;
+    padding: 32px 30px;
+  }
+}
+.diff-point .pt-num {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--orange);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+@media (min-width: 640px) {
+  .diff-point .pt-num { font-size: 60px; }
+}
+.diff-point h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 14px;
+  line-height: 1.55;
+}
+@media (min-width: 640px) {
+  .diff-point h3 { font-size: 22px; }
+}
+.diff-point p {
+  font-size: 13.5px;
+  line-height: 2;
+  color: var(--gray-text);
+  margin-bottom: 12px;
+}
+.diff-point .use-cases {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 16px;
+}
+@media (min-width: 640px) {
+  .diff-point .use-cases { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+}
+.diff-point .use-case {
+  background: var(--cream-warm);
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--navy-deep);
+  font-weight: 500;
+  border-left: 2px solid var(--gold);
+  line-height: 1.5;
+}
+@media (min-width: 640px) {
+  .diff-point .use-case { padding: 12px 16px; font-size: 12.5px; }
+}
+
+/* 日本製バッジ */
+.made-in-jp {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: center;
+  background: white;
+  padding: 28px 22px;
+  border: 1px solid var(--line);
+}
+@media (min-width: 640px) {
+  .made-in-jp { grid-template-columns: 1fr 1.5fr; gap: 32px; padding: 36px 32px; }
+}
+.made-in-jp .badge {
+  text-align: center;
+  padding: 22px;
+  background: var(--cream-warm);
+  border: 1px solid var(--gold);
+}
+.made-in-jp .badge .latin {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  color: var(--gold-deep);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.made-in-jp .badge .ja {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 20px;
+  color: var(--navy-deep);
+  font-weight: 700;
+}
+.made-in-jp .badge .sub {
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--gray-text);
+  letter-spacing: 0.08em;
+}
+.made-in-jp .text p {
+  font-size: 13.5px;
+  line-height: 1.95;
+  color: var(--gray-text);
+}
+
+
+/* =====================================================
+   ★ Section 07 / PROFILE ／ プロフィール
+   ===================================================== */
+.profile {
+  background: var(--paper);
+}
+.profile-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+}
+@media (min-width: 1024px) {
+  .profile-layout {
+    grid-template-columns: 320px 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+}
+
+.profile-portrait .portrait-img {
+  max-width: 280px;
+  margin: 0 auto;
+}
+@media (min-width: 1024px) {
+  .profile-portrait {
+    position: sticky;
+    top: 90px;
+  }
+  .profile-portrait .portrait-img { max-width: none; }
+}
+.profile-portrait .name-block {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 2px solid var(--navy-deep);
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .profile-portrait .name-block { text-align: left; }
+}
+.profile-portrait .role {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--gold-deep);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.profile-portrait .name {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin-bottom: 4px;
+}
+.profile-portrait .name-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  color: var(--gray-text);
+  font-style: italic;
+}
+
+.profile-body {
+  font-size: 14px;
+  line-height: 2.05;
+  color: var(--gray-text);
+}
+.profile-body h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--navy-deep);
+  margin: 24px 0 14px;
+  padding-left: 14px;
+  border-left: 3px solid var(--orange);
+}
+.profile-body h3:first-child { margin-top: 0; }
+.profile-body p { margin-bottom: 16px; font-size: 13.5px; }
+.profile-body .em { color: var(--orange); font-weight: 700; }
+@media (min-width: 640px) {
+  .profile-body p { font-size: 14.5px; }
+  .profile-body h3 { font-size: 21px; }
+}
+
+.credentials {
+  background: white;
+  padding: 22px 24px;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+}
+.credentials .cred-label {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--gold-deep);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.credentials ul { list-style: none; }
+.credentials li {
+  padding: 8px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed var(--line);
+  color: var(--navy-deep);
+  font-weight: 500;
+  line-height: 1.65;
+}
+.credentials li:last-child { border-bottom: none; }
+
+.awards {
+  background: var(--navy-deep);
+  color: var(--cream);
+  padding: 22px 24px;
+  margin-top: 18px;
+}
+.awards .aw-label {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--gold-light);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.awards p {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: var(--cream);
+  margin-bottom: 8px;
+}
+.awards p .star { color: var(--orange-soft); }
+
+.committees {
+  background: white;
+  padding: 22px 24px;
+  margin-top: 18px;
+  border: 1px solid var(--line);
+}
+.committees .com-label {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--gold-deep);
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+.committees ul { list-style: none; }
+.committees li {
+  padding: 7px 0;
+  font-size: 12.5px;
+  color: var(--gray-text);
+  border-bottom: 1px dashed var(--line);
+  line-height: 1.7;
+}
+.committees li:last-child { border-bottom: none; }
+.committees li .year {
+  display: inline-block;
+  font-family: 'Bodoni Moda', serif;
+  color: var(--navy-deep);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-right: 10px;
+  min-width: 80px;
+}
+
+
+/* =====================================================
+   ★ Section 08 / CONTACT ／ お問合せ
+   ===================================================== */
+.contact-sec {
+  background: linear-gradient(160deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+  color: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.contact-sec::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 80% 30%, rgba(226, 107, 38, 0.15) 0%, transparent 50%);
+}
+.contact-sec .container { position: relative; z-index: 2; }
+.contact-sec .section-title { color: var(--cream); }
+.contact-sec .section-label { color: var(--gold-light); }
+.contact-sec .section-label::before { background: var(--gold-light); }
+.contact-sec .section-lead { color: rgba(247, 244, 237, 0.78); }
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+.contact-header .section-label { justify-content: center; }
+.contact-header .section-lead { margin: 0 auto; }
+
+/* 連絡方法 */
+.contact-methods {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 36px 0;
+}
+@media (min-width: 640px) {
+  .contact-methods { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+}
+.cm {
+  background: rgba(247, 244, 237, 0.05);
+  border: 1px solid rgba(188, 147, 84, 0.3);
+  padding: 24px 20px;
+  text-align: center;
+  transition: all .3s ease;
+}
+.cm:hover {
+  border-color: var(--orange);
+  background: rgba(247, 244, 237, 0.08);
+}
+.cm .cm-latin {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10.5px;
+  letter-spacing: 0.28em;
+  color: var(--orange-soft);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.cm .cm-name {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--cream);
+}
+.cm .cm-sub {
+  font-size: 12px;
+  color: rgba(247, 244, 237, 0.7);
+  line-height: 1.8;
+}
+
+/* フォーム */
+.contact-form-wrap {
+  background: rgba(247, 244, 237, 0.04);
+  border: 1px solid rgba(188, 147, 84, 0.25);
+  padding: 28px 22px;
+  margin-top: 30px;
+}
+@media (min-width: 640px) {
+  .contact-form-wrap { padding: 44px 40px; }
+}
+.contact-form-wrap h3 {
+  font-family: 'Shippori Mincho B1', serif;
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: var(--cream);
+}
+@media (min-width: 640px) {
+  .contact-form-wrap h3 { font-size: 26px; }
+}
+.contact-form-wrap .form-note {
+  font-size: 12px;
+  color: rgba(247, 244, 237, 0.62);
+  margin-bottom: 24px;
+  line-height: 1.8;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .form-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+  .form-grid .full { grid-column: 1 / -1; }
+}
+
+.field label {
+  display: block;
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--gold-light);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  background: rgba(247, 244, 237, 0.08);
+  border: 1px solid rgba(188, 147, 84, 0.3);
+  color: var(--cream);
+  padding: 14px 14px;
+  font-family: 'Noto Sans JP', sans-serif;
+  outline: none;
+  transition: border-color .25s;
+  min-height: 48px;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: var(--orange);
+}
+.field textarea { min-height: 120px; resize: vertical; }
+
+.form-submit {
+  width: 100%;
+  margin-top: 24px;
+  background: var(--orange);
+  color: white;
+  border: none;
+  padding: 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  font-family: 'Noto Sans JP', sans-serif;
+  transition: background .25s;
+  min-height: 56px;
+}
+.form-submit:hover { background: var(--orange-deep); }
+
+.form-disclaimer {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(247, 244, 237, 0.55);
+  margin-top: 12px;
+  line-height: 1.7;
+}

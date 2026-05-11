@@ -1,0 +1,336 @@
+@charset "UTF-8";
+/* =====================================================
+   CHIKU LABO ｜ 01-base.css （モバイルファースト版）
+   ─────────────────────────────────────────────
+   ・スマホ（375px〜）を基準に設計
+   ・640px以上でタブレット、1024px以上でデスクトップに拡張
+   ─────────────────────────────────────────────
+   ▼ 章立て
+   1. CSS変数（カラー）
+   2. リセット & base
+   3. コンテナ
+   4. タイポグラフィ用ユーティリティ
+   5. WebPプレースホルダー
+   6. セクション見出し（共通）
+   7. ボタン
+   8. revealアニメーション
+   ===================================================== */
+
+
+/* =====================================================
+   1. CSS変数
+   ===================================================== */
+:root {
+  /* Primary（信頼） */
+  --navy-deep: #0E2046;
+  --navy-mid: #1A2F5C;
+  --navy-light: #2E4576;
+
+  /* Gold（建築士らしい上品さ） */
+  --gold: #BC9354;
+  --gold-light: #D4B580;
+  --gold-deep: #97743F;
+
+  /* Orange（差し色） */
+  --orange: #E26B26;
+  --orange-soft: #F4A574;
+  --orange-deep: #B85217;
+
+  /* Accent */
+  --blue-accent: #3A6FA8;
+  --purple: #5D4E8B;
+
+  /* Neutrals */
+  --cream: #F7F4ED;
+  --cream-warm: #EFE9DB;
+  --paper: #FAF8F2;
+  --ink: #0A0F1E;
+  --gray-text: #4A4A57;
+  --gray-soft: #8A8A95;
+  --line: rgba(14, 32, 70, 0.12);
+
+  /* Spacing（モバイル基準） */
+  --container: 1180px;
+  --gutter: 20px;
+  --gutter-tablet: 36px;
+  --gutter-desktop: 56px;
+
+  /* セクション余白 */
+  --section-py: 64px;
+}
+
+@media (min-width: 640px) {
+  :root { --gutter: var(--gutter-tablet); --section-py: 90px; }
+}
+@media (min-width: 1024px) {
+  :root { --gutter: var(--gutter-desktop); --section-py: 130px; }
+}
+
+
+/* =====================================================
+   2. リセット & base
+   ===================================================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  line-height: 1.85;
+  font-weight: 400;
+  font-size: 15px;
+  font-feature-settings: "palt";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  /* モバイルのスティッキー下部CTAボタン分の余白 */
+  padding-bottom: 72px;
+}
+@media (min-width: 1024px) {
+  body { padding-bottom: 0; font-size: 16px; }
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+
+/* iOS Safari でフォーム入力時にズームしないように */
+input, select, textarea { font-size: 16px; }
+
+
+/* =====================================================
+   3. コンテナ
+   ===================================================== */
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+
+/* =====================================================
+   4. タイポグラフィ用ユーティリティ
+   ===================================================== */
+.mincho       { font-family: 'Shippori Mincho B1', serif; }
+.gothic       { font-family: 'Noto Sans JP', sans-serif; }
+.latin-display{ font-family: 'Bodoni Moda', serif; letter-spacing: 0.02em; }
+.latin-serif  { font-family: 'Cormorant Garamond', serif; letter-spacing: 0.04em; }
+
+
+/* =====================================================
+   5. WebPプレースホルダー
+   ───────────────────────────────────────────
+   実画像差し替え時は <img src="..."> へ置き換え
+   ===================================================== */
+.webp {
+  position: relative;
+  width: 100%;
+  background:
+    linear-gradient(135deg, #E8E2D2 0%, #DCD3BB 100%),
+    repeating-linear-gradient(45deg, transparent 0 10px, rgba(188, 147, 84, 0.08) 10px 11px);
+  border: 1px dashed var(--gold-deep);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 18px;
+  color: var(--navy-deep);
+  font-family: 'Noto Sans JP', sans-serif;
+  overflow: hidden;
+}
+.webp::before {
+  content: 'WEBP';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  background: var(--navy-deep);
+  color: var(--gold-light);
+  padding: 3px 8px;
+  font-weight: 600;
+}
+.webp .webp-icon {
+  width: 38px; height: 38px;
+  border: 1.5px solid var(--navy-deep);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 12px;
+  border-radius: 2px;
+}
+.webp .webp-icon::after {
+  content: '';
+  width: 14px; height: 14px;
+  background: var(--navy-deep);
+  clip-path: polygon(0 100%, 35% 55%, 60% 75%, 100% 25%, 100% 100%);
+}
+.webp .webp-desc {
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  max-width: 85%;
+  color: var(--navy-deep);
+}
+.webp .webp-sub {
+  margin-top: 6px;
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  color: var(--gold-deep);
+  font-weight: 600;
+}
+
+/* アスペクト比のバリエーション */
+.webp[data-aspect="16/9"] { aspect-ratio: 16/9; }
+.webp[data-aspect="4/3"]  { aspect-ratio: 4/3; }
+.webp[data-aspect="1/1"]  { aspect-ratio: 1/1; }
+.webp[data-aspect="3/4"]  { aspect-ratio: 3/4; }
+.webp[data-aspect="3/2"]  { aspect-ratio: 3/2; }
+.webp[data-aspect="2/1"]  { aspect-ratio: 2/1; }
+.webp[data-aspect="21/9"] { aspect-ratio: 21/9; }
+
+
+/* =====================================================
+   6. セクション見出し（共通）
+   ===================================================== */
+section {
+  padding: var(--section-py) 0;
+  position: relative;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: 'Bodoni Moda', serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--gold-deep);
+  font-weight: 600;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+.section-label::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: var(--gold);
+}
+@media (min-width: 640px) {
+  .section-label { font-size: 12px; letter-spacing: 0.35em; }
+  .section-label::before { width: 36px; }
+}
+
+.section-num {
+  font-family: 'Bodoni Moda', serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--gold-deep);
+}
+
+.section-title {
+  font-family: 'Shippori Mincho B1', serif;
+  font-weight: 700;
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--navy-deep);
+  margin-bottom: 22px;
+  letter-spacing: 0.02em;
+}
+.section-title .accent { color: var(--orange); }
+.section-title .small {
+  display: block;
+  font-size: 0.55em;
+  color: var(--gold-deep);
+  margin-top: 8px;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+}
+@media (min-width: 640px) {
+  .section-title { font-size: 34px; margin-bottom: 26px; }
+}
+@media (min-width: 1024px) {
+  .section-title { font-size: 44px; line-height: 1.45; margin-bottom: 28px; }
+}
+
+.section-lead {
+  font-size: 14.5px;
+  line-height: 1.95;
+  color: var(--gray-text);
+  max-width: 760px;
+}
+@media (min-width: 640px) {
+  .section-lead { font-size: 15.5px; line-height: 2; }
+}
+@media (min-width: 1024px) {
+  .section-lead { font-size: 17px; }
+}
+
+
+/* =====================================================
+   7. ボタン（モバイルでタッチしやすい大きさ）
+   ===================================================== */
+.btn-primary {
+  background: var(--orange);
+  color: white;
+  padding: 18px 28px;
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0.1em;
+  border: none;
+  cursor: pointer;
+  transition: all .25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  width: 100%;
+  min-height: 56px;
+}
+.btn-primary::after { content: '→'; font-size: 18px; }
+.btn-primary:hover { background: var(--orange-deep); }
+@media (min-width: 640px) {
+  .btn-primary { width: auto; padding: 18px 38px; font-size: 15px; }
+  .btn-primary:hover { transform: translateX(3px); }
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--cream);
+  padding: 18px 28px;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--gold-light);
+  cursor: pointer;
+  transition: all .25s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-family: 'Noto Sans JP', sans-serif;
+  width: 100%;
+  min-height: 56px;
+}
+.btn-secondary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy-deep);
+}
+@media (min-width: 640px) {
+  .btn-secondary { width: auto; padding: 18px 36px; }
+}
+
+
+/* =====================================================
+   8. revealアニメーション
+   ===================================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
